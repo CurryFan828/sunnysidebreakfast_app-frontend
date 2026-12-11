@@ -1,0 +1,15 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "sunnyside",
+  "compatibility_date": "2026-12-11",
+
+  // Static-assets-only Worker: serves the Angular build output. No server code.
+  // The API is a separate Worker (sunnysidebreakfast-backend repo) at sunnyside-breakfast.isaacstanek.com.
+  "assets": {
+    "directory": "./dist/sunnyside-breakfast/browser",
+    "not_found_handling": "single-page-application"
+  },
+
+  "routes": [{ "pattern": "sunnysidebreakfast.isaacstanek.com", "custom_domain": true }],
+  "workers_dev": false
+}
