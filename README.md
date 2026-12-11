@@ -2,7 +2,7 @@
 
 SunnySide Breakfast is a web application that lets customers browse a breakfast food truck menu, add items to a cart, and place an order. Users can filter by category, search for specific items, save favorites, and complete a checkout with basic payment details.
 
-- **Live site:** https://sunnyside.isaacstanek.com
+- **Live site:** https://sunnysidebreakfast.isaacstanek.com
 - **API (backend repo):** https://sunnyside-breakfast.isaacstanek.com/api/foods, from [sunnysidebreakfast-backend](https://github.com/CurryFan828/sunnysidebreakfast-backend)
 - **Hosting:** Cloudflare Workers (static assets). Auto-deploys on every push to `main`.
 

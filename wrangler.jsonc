@@ -10,6 +10,6 @@
     "not_found_handling": "single-page-application"
   },
 
-  "routes": [{ "pattern": "sunnyside.isaacstanek.com", "custom_domain": true }],
+  "routes": [{ "pattern": "sunnysidebreakfast.isaacstanek.com", "custom_domain": true }],
   "workers_dev": false
 }
