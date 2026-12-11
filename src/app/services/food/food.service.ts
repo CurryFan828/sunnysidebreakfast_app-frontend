@@ -9,7 +9,13 @@ import { map, shareReplay } from 'rxjs/operators';
   providedIn: 'root'
 })
 export class FoodService {
-  private readonly memoryUrl = 'https://sunnysideb-api.isaacstanek.com/';
+  // Backend Worker (separate repo: sunnysidebreakfast-backend).
+  // When running locally, talk to the backend's `wrangler dev` on port 8787.
+  private readonly apiBase =
+    typeof location !== 'undefined' && location.hostname === 'localhost'
+      ? 'http://localhost:8787'
+      : 'https://sunnyside-breakfast.isaacstanek.com';
+  private readonly memoryUrl = `${this.apiBase}/api/foods`;
   protected menu$!: Observable<Food[]>;
 
 

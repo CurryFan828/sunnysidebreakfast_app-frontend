@@ -2,6 +2,10 @@
 
 SunnySide Breakfast is a web application that lets customers browse a breakfast food truck menu, add items to a cart, and place an order. Users can filter by category, search for specific items, save favorites, and complete a checkout with basic payment details.
 
+- **Live site:** https://sunnyside.isaacstanek.com
+- **API (backend repo):** https://sunnyside-breakfast.isaacstanek.com/api/foods, from [sunnysidebreakfast-backend](https://github.com/CurryFan828/sunnysidebreakfast-backend)
+- **Hosting:** Cloudflare Workers (static assets). Auto-deploys on every push to `main`.
+
 ---
 
 ## Features
@@ -54,8 +58,8 @@ npm -v
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/CurryFan828/isaacs_food_truck.git
-cd isaacs_food_truck
+git clone https://github.com/CurryFan828/sunnysidebreakfast_app-frontend.git
+cd sunnysidebreakfast_app-frontend
 ```
 
 Or download the ZIP file from GitHub and extract it to a folder.
@@ -92,6 +96,11 @@ http://localhost:4200
 
 The app will automatically reload in the browser whenever you save a file.
 
+When the app runs on `localhost`, it loads the menu from a **local copy of the API** at `http://localhost:8787`.
+Start it from the backend repo with `npm run db:migrate:local` (first time only) and then `npm run dev`.
+
+To preview the site exactly as Cloudflare serves it, run `npm run dev` in this repo, then open http://localhost:8788.
+
 ---
 
 ## Project Structure
@@ -123,14 +132,16 @@ src/
 │   └── not-found/            # Empty state when no results match
 ├── assets/
 │   └── foods/                # Food item images
-└── public/                   # Static files
+└── public/                   # Static files (favicon)
+wrangler.jsonc                # Cloudflare Worker config (name, custom domain, assets folder)
+.github/workflows/deploy.yml  # Auto-deploy to Cloudflare on push to main
 ```
 
 ---
 
 ## How the App Works
 
-1. **Menu Data** — When the app loads, it fetches the menu from the live API at `https://sunnysideb-api.isaacstanek.com/`. The data is cached so it is not re-fetched every time you navigate between pages.
+1. **Menu Data** — When the app loads, it fetches the menu from the API at `https://sunnyside-breakfast.isaacstanek.com/api/foods`. The data is cached so it is not re-fetched every time you navigate between pages.
 
 2. **Cart** — When you add an item to the cart, it is saved to `localStorage` in your browser. This means your cart is preserved even if you refresh the page.
 
@@ -162,16 +173,30 @@ To create an optimized production build:
 ng build
 ```
 
-The output files will be placed in the `dist/` folder. These are the files you would upload to a web hosting service.
+The output goes to `dist/sunnyside-breakfast/browser/`, the folder Cloudflare serves.
+
+---
+
+## Deploying
+
+Every push to `main` triggers GitHub Actions (`.github/workflows/deploy.yml`), which runs `npm ci`, then `ng build`,
+then `wrangler deploy`. It uses the repo secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
+
+To deploy manually: `npm run deploy` (requires `npx wrangler login`).
+
+The site is a Cloudflare Worker named `sunnyside` that serves only static files. In SPA mode, any unknown URL returns
+`index.html` so Angular's router can handle deep links like `/food/3`.
 
 ---
 
 ## API
 
-The app connects to a custom REST API to load menu items:
+The menu comes from the backend Worker (separate repo:
+[sunnysidebreakfast-backend](https://github.com/CurryFan828/sunnysidebreakfast-backend)):
 
-- **Base URL:** `https://sunnysideb-api.isaacstanek.com/`
-- **Menu endpoint:** `GET /` — Returns an array of food items with name, price, tags, image URL, star rating, and cook time.
+- **Base URL:** `https://sunnyside-breakfast.isaacstanek.com`
+- `GET /api/foods`: all menu items
+- `GET /api/foods/:id`: one item
 
 ---
 
